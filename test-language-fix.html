@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Fix Test</title>
+    <script src="client/public/language-resources.js"></script>
+</head>
+<body>
+    <h1>Language Fix Test</h1>
+    
+    <div>
+        <h2 data-lang="user-settings">User Settings</h2>
+        <button data-lang="save-changes">Save Changes</button>
+        <label data-lang="user-name">User Name *</label>
+        <label data-lang="account-email">Account (Email/ID) *</label>
+        <label data-lang="current-password">Current Password</label>
+        <label data-lang="new-password">New Password</label>
+        <label data-lang="confirm-password">Confirm New Password</label>
+        <h4 data-lang="forgot-password">Forgot Password?</h4>
+        <p data-lang="forgot-password-desc">If you forgot your password, you can reset it via email.</p>
+        <button data-lang="send-reset-email">Send Password Reset Email</button>
+    </div>
+    
+    <div>
+        <button onclick="testLanguage('en')">Test English</button>
+        <button onclick="testLanguage('zh-TW')">Test Chinese</button>
+        <button onclick="showCurrentLanguage()">Show Current Language</button>
+    </div>
+    
+    <script>
+        // Initialize language manager
+        window.languageManager = new LanguageManager();
+        console.log('Language manager initialized');
+        
+        function testLanguage(lang) {
+            console.log('Testing language:', lang);
+            window.languageManager.setLanguage(lang);
+            window.languageManager.updateLanguage();
+        }
+        
+        function showCurrentLanguage() {
+            console.log('Current language:', window.languageManager.currentLanguage);
+            alert('Current language: ' + window.languageManager.currentLanguage);
+        }
+    </script>
+</body>
+</html>

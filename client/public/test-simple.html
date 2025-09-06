@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>測試頁面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>前台測試頁面</h1>
+        <div class="test-section">
+            <h2>測試區域 1</h2>
+            <p>這是一個簡單的測試頁面，用來檢查是否有跳轉問題。</p>
+        </div>
+        <div class="test-section">
+            <h2>測試區域 2</h2>
+            <p>如果您看到這個頁面穩定載入，沒有跳轉，說明問題已經解決。</p>
+        </div>
+        <div class="test-section">
+            <h2>測試區域 3</h2>
+            <p>頁面應該始終保持在頂部，不會自動滾動到其他位置。</p>
+        </div>
+    </div>
+
+    <script>
+        console.log('測試頁面載入完成');
+        
+        // 確保頁面在頂部
+        window.scrollTo(0, 0);
+        
+        // 清理任何可能造成跳轉的數據
+        localStorage.removeItem('currentSection');
+        localStorage.removeItem('currentCategory');
+        
+        console.log('頁面初始化完成，應該沒有跳轉問題');
+    </script>
+</body>
+</html>

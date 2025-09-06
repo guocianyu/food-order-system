@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        button { padding: 10px; margin: 5px; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Language Debug Test</h1>
+    
+    <div class="test">
+        <h3>Test Elements</h3>
+        <p>User Settings: <span data-lang="user-settings">User Settings</span></p>
+        <p>Save Changes: <span data-lang="save-changes">Save Changes</span></p>
+        <p>Language Button: <span data-lang="language">Language</span></p>
+    </div>
+    
+    <div class="test">
+        <h3>Language Switcher</h3>
+        <button onclick="switchToEnglish()">Switch to English</button>
+        <button onclick="switchToChinese()">Switch to Chinese</button>
+        <button onclick="debugInfo()">Debug Info</button>
+    </div>
+    
+    <div class="debug" id="debug">
+        Loading...
+    </div>
+
+    <script src="client/public/language-resources.js"></script>
+    <script>
+        function switchToEnglish() {
+            console.log('Switching to English');
+            if (window.languageManager) {
+                window.languageManager.setLanguage('en');
+            } else {
+                console.error('LanguageManager not found');
+            }
+        }
+        
+        function switchToChinese() {
+            console.log('Switching to Chinese');
+            if (window.languageManager) {
+                window.languageManager.setLanguage('zh-TW');
+            } else {
+                console.error('LanguageManager not found');
+            }
+        }
+        
+        function debugInfo() {
+            const debug = document.getElementById('debug');
+            const info = {
+                'LanguageManager exists': !!window.languageManager,
+                'Current language': window.languageManager ? window.languageManager.currentLanguage : 'N/A',
+                'Language resources loaded': !!window.languageResources,
+                'Elements with data-lang': document.querySelectorAll('[data-lang]').length,
+                'User settings text': document.querySelector('[data-lang="user-settings"]').textContent,
+                'Save changes text': document.querySelector('[data-lang="save-changes"]').textContent,
+                'Language button text': document.querySelector('[data-lang="language"]').textContent
+            };
+            
+            debug.innerHTML = Object.entries(info)
+                .map(([key, value]) => `${key}: ${value}`)
+                .join('<br>');
+        }
+        
+        // 監聽語言變化
+        window.addEventListener('languageChanged', function(event) {
+            console.log('Language changed to:', event.detail.language);
+            debugInfo();
+        });
+        
+        // 頁面載入完成後初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded');
+            setTimeout(debugInfo, 500);
+        });
+    </script>
+</body>
+</html>

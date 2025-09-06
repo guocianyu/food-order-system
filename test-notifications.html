@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Translation Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .language-switcher {
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .language-btn {
+            padding: 8px 16px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .language-btn:hover {
+            background: #0056b3;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .test-btn {
+            padding: 8px 16px;
+            margin: 5px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .test-btn:hover {
+            background: #218838;
+        }
+        .test-btn.error {
+            background: #dc3545;
+        }
+        .test-btn.error:hover {
+            background: #c82333;
+        }
+        .test-btn.warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        .test-btn.warning:hover {
+            background: #e0a800;
+        }
+        .current-lang {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Notification Translation Test</h1>
+        
+        <div class="language-switcher">
+            <h3>Language Switcher</h3>
+            <button class="language-btn" onclick="switchLanguage('en')">English</button>
+            <button class="language-btn" onclick="switchLanguage('zh-TW')">繁體中文</button>
+            <p>Current Language: <span id="current-lang" class="current-lang">en</span></p>
+        </div>
+
+        <div class="test-section">
+            <h3>Success Notifications</h3>
+            <button class="test-btn" onclick="testSuccess('order-success')">Order Success</button>
+            <button class="test-btn" onclick="testSuccess('login-success')">Login Success</button>
+            <button class="test-btn" onclick="testSuccess('order-status-updated')">Order Status Updated</button>
+            <button class="test-btn" onclick="testSuccess('password-updated')">Password Updated</button>
+            <button class="test-btn" onclick="testSuccess('copied')">Copied</button>
+        </div>
+
+        <div class="test-section">
+            <h3>Error Notifications</h3>
+            <button class="test-btn error" onclick="testError('order-error')">Order Error</button>
+            <button class="test-btn error" onclick="testError('login-failed')">Login Failed</button>
+            <button class="test-btn error" onclick="testError('invalid-page-number')">Invalid Page Number</button>
+            <button class="test-btn error" onclick="testError('password-mismatch')">Password Mismatch</button>
+            <button class="test-btn error" onclick="testError('copy-failed')">Copy Failed</button>
+        </div>
+
+        <div class="test-section">
+            <h3>Warning Notifications</h3>
+            <button class="test-btn warning" onclick="testWarning('cart-empty')">Cart Empty</button>
+            <button class="test-btn warning" onclick="testWarning('password-too-short')">Password Too Short</button>
+        </div>
+
+        <div class="test-section">
+            <h3>Info Notifications</h3>
+            <button class="test-btn" onclick="testInfo('switched-to-today-orders')">Switched to Today Orders</button>
+            <button class="test-btn" onclick="testInfo('restaurant-info-saved')">Restaurant Info Saved</button>
+            <button class="test-btn" onclick="testInfo('personal-info-updated')">Personal Info Updated</button>
+        </div>
+    </div>
+
+    <script src="client/public/language-resources.js"></script>
+    <script>
+        // 模擬 Ant Design message 組件
+        const message = {
+            success: (text) => showNotification(text, 'success'),
+            error: (text) => showNotification(text, 'error'),
+            warning: (text) => showNotification(text, 'warning'),
+            info: (text) => showNotification(text, 'info')
+        };
+
+        function showNotification(text, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = text;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 16px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                max-width: 300px;
+                word-wrap: break-word;
+            `;
+            
+            // 根據類型設置背景色
+            switch(type) {
+                case 'success':
+                    notification.style.background = '#10b981';
+                    break;
+                case 'error':
+                    notification.style.background = '#ef4444';
+                    break;
+                case 'warning':
+                    notification.style.background = '#f59e0b';
+                    break;
+                case 'info':
+                    notification.style.background = '#3b82f6';
+                    break;
+            }
+            
+            document.body.appendChild(notification);
+            
+            // 3秒後自動移除
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        function switchLanguage(lang) {
+            console.log('Switching to language:', lang);
+            if (window.languageManager) {
+                window.languageManager.setLanguage(lang);
+                document.getElementById('current-lang').textContent = lang;
+            } else {
+                console.error('LanguageManager not found');
+            }
+        }
+
+        function testSuccess(key) {
+            const text = window.languageManager ? window.languageManager.getText(key) : key;
+            message.success(text);
+        }
+
+        function testError(key) {
+            const text = window.languageManager ? window.languageManager.getText(key) : key;
+            message.error(text);
+        }
+
+        function testWarning(key) {
+            const text = window.languageManager ? window.languageManager.getText(key) : key;
+            message.warning(text);
+        }
+
+        function testInfo(key) {
+            const text = window.languageManager ? window.languageManager.getText(key) : key;
+            message.info(text);
+        }
+
+        // 監聽語言變化
+        window.addEventListener('languageChanged', function(event) {
+            console.log('Language changed to:', event.detail.language);
+            document.getElementById('current-lang').textContent = event.detail.language;
+        });
+
+        // 頁面載入完成後初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, current language:', window.languageManager ? window.languageManager.currentLanguage : 'unknown');
+            if (window.languageManager) {
+                document.getElementById('current-lang').textContent = window.languageManager.currentLanguage;
+            }
+        });
+    </script>
+</body>
+</html>

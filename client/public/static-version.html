@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飯捲男子김밥남자</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+            scroll-behavior: auto !important;
+        }
+        
+        /* 防止頁面載入時的跳轉 */
+        html {
+            scroll-behavior: auto !important;
+        }
+        
+        /* 防止內容閃爍 */
+        .hero-title, .hero-subtitle, .hero-description,
+        #store-name, #store-address, #store-phone, #store-email {
+            opacity: 1;
+            transition: none;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #1a1a1a;
+        }
+        
+        .shop-btn {
+            background: #1a1a1a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+        }
+        
+        .shop-btn:hover {
+            background: #333;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 30px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 32px;
+            letter-spacing: 0px;
+            text-transform: uppercase;
+        }
+        
+        .hero-description {
+            font-size: 16px;
+            color: #1a1a1a;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+        }
+        
+        .menu-subtitle {
+            font-size: 16px;
+            color: #666666;
+            text-align: center;
+            margin-bottom: 48px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .category-tabs {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .category-tab {
+            padding: 1rem 0;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .category-tab.active {
+            color: #1a1a1a;
+            border-bottom-color: #1a1a1a;
+        }
+        
+        .category-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #1a1a1a;
+            border-radius: 50%;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .menu-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+        
+        .menu-content {
+            padding: 32px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .menu-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+        
+        .menu-description {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .menu-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 24px;
+        }
+        
+        .add-to-cart {
+            width: calc(100% - 16px);
+            margin: 8px 8px 0 8px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .add-to-cart:hover {
+            background: #333;
+        }
+        
+        /* Store Info Section */
+        .store-info {
+            padding: 80px 0;
+            background: #f8f8f8;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .info-card {
+            text-align: center;
+            padding: 40px 24px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+        
+        .info-icon {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .info-icon svg {
+            width: 18px;
+            height: 18px;
+            color: #000000;
+        }
+        
+        .info-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        
+        .info-text {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        /* Booking Section */
+        .booking-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+        
+        .booking-slot {
+            background: #f8f8f8;
+            padding: 32px 24px;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 4px solid #1a1a1a;
+        }
+        
+        .slot-time {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .slot-rule {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Social Section */
+        .social-section {
+            padding: 80px 0;
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+        }
+        
+        .social-text {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #333;
+        }
+        
+        .footer p {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* 購物車詳情視窗樣式 */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-modal-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .cart-modal-content {
+            position: relative;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .cart-modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333333;
+        }
+        
+        .cart-close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #999999;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        
+        .cart-close-btn:hover {
+            background: #f5f5f5;
+            color: #666666;
+        }
+        
+        .cart-modal-body {
+            flex: 1;
+            padding: 20px 24px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 500;
+            color: #333333;
+            margin-bottom: 4px;
+        }
+        
+        .cart-item-price {
+            font-size: 14px;
+            color: #666666;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .cart-quantity-btn {
+            background: #f5f5f5;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333333;
+        }
+        
+        .cart-quantity-btn:hover {
+            background: #e6f7ff;
+            border-color: #1890ff;
+        }
+        
+        .cart-quantity {
+            min-width: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .cart-modal-footer {
+            padding: 20px 24px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-total {
+            font-size: 16px;
+            color: #333333;
+        }
+        
+        .cart-checkout-btn {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .cart-checkout-btn:hover {
+            background: #333333;
+        }
+        
+        /* 訂單確認模態視窗樣式 */
+        .order-confirmation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .order-confirmation-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .order-confirmation-content {
+            position: relative;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 80%;
+            width: 80%;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: slideInUp 0.3s ease-out;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .order-confirmation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 32px;
+            border-bottom: 1px solid #e9ecef;
+            background: #f8f9fa;
+        }
+        
+        .order-confirmation-header h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        .order-close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999999;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .order-close-btn:hover {
+            background: #e9ecef;
+            color: #666666;
+        }
+        
+        .order-confirmation-body {
+            padding: 32px;
+            text-align: center;
+            overflow-y: auto;
+        }
+        
+        .order-success-icon {
+            margin-bottom: 24px;
+        }
+        
+        .order-confirmation-body h3 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 32px;
+        }
+        
+        .order-details {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+        
+        .order-detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .order-detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #666666;
+            font-size: 16px;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 16px;
+        }
+        
+        .status-pending {
+            color: #ff9800 !important;
+            background: #fff3e0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px !important;
+        }
+        
+        .order-items {
+            text-align: left;
+            margin-bottom: 32px;
+        }
+        
+        .order-items h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+        
+        .order-items-list {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-name {
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+        
+        .item-quantity {
+            color: #666666;
+            font-size: 14px;
+        }
+        
+        .item-price {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            min-width: 120px;
+        }
+        
+        .btn-primary:hover {
+            background: #333333;
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #1a1a1a;
+            border: 2px solid #e9ecef;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 120px;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+            border-color: #d1d5db;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 20px;
+            }
+            
+            .hero-title {
+                font-size: 48px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .hero-description {
+                font-size: 14px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .nav-links {
+                gap: 16px;
+            }
+            
+            .nav-link {
+                font-size: 12px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .booking-grid {
+                max-width: 80%;
+            }
+            
+            .order-confirmation-content {
+                width: 80%;
+                max-height: 95vh;
+            }
+            
+            .order-confirmation-header {
+                padding: 20px 24px;
+            }
+            
+            .order-confirmation-header h2 {
+                font-size: 20px;
+            }
+            
+            .order-confirmation-body {
+                padding: 24px;
+            }
+            
+            .order-confirmation-body h3 {
+                font-size: 24px;
+            }
+            
+            .order-details {
+                padding: 20px;
+            }
+            
+            .order-actions {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">韓式飯捲</div>
+                <nav class="nav-links">
+                    <a href="#" class="nav-link" data-section="menu-section">菜單</a>
+                    <a href="#" class="nav-link" data-section="booking-section">預訂</a>
+                    <a href="#" class="nav-link" data-section="store-info">關於我們</a>
+                    <a href="#" class="nav-link" onclick="showCart()">購物車</a>
+                    <a href="admin-login.html" class="shop-btn">管理員</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">飯捲男子김밥남자</h1>
+                <h2 class="hero-subtitle">OUR BEST RECIPE</h2>
+                <p class="hero-description">
+                    飯捲男子김밥남자成立於2020年，專注於提供高品質的韓式飯捲和創新菜式。我們使用最新鮮的食材和傳統的烹飪技法，為每一位顧客帶來難忘的用餐體驗。從經典的韓式飯捲到創新的融合料理，每一道菜都承載著我們對美食的熱愛和對品質的堅持。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section">
+        <div class="container">
+            <h2 class="section-title">OUR MENU +</h2>
+            <p class="menu-subtitle">明天想吃什麼？馬上預訂，明天取餐不用等待，更方便、更快速</p>
+            
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="all">全部</div>
+                <div class="category-tab" data-category="韓式飯捲">韓式飯捲</div>
+                <div class="category-tab" data-category="湯品">湯品</div>
+                <div class="category-tab" data-category="飲品">飲品</div>
+            </div>
+            
+            <div class="menu-grid" id="menu-grid">
+                <!-- 菜單項目將通過JavaScript動態載入 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Info Section -->
+    <section class="store-info">
+        <div class="container">
+            <h2 class="section-title">餐廳資訊</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-6a1 1 0 00-1-1H9a1 1 0 00-1 1v6a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div class="info-title">店名</div>
+                    <div class="info-text" id="store-name">飯捲男子김밥남자</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div class="info-title">地址</div>
+                    <div class="info-text" id="store-address">高雄市仁智街35号</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                        </svg>
+                    </div>
+                    <div class="info-title">電話</div>
+                    <div class="info-text" id="store-phone">02-1234-5678</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                        </svg>
+                    </div>
+                    <div class="info-title">Email</div>
+                    <div class="info-text" id="store-email">contact@koreanrolls.com</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <h2 class="section-title">預訂/取餐時段</h2>
+            <div class="booking-grid" id="booking-slots">
+                <div class="booking-slot">
+                    <div class="slot-time">6:00am - 10:00am</div>
+                    <div class="slot-rule">當天取餐</div>
+                </div>
+                <div class="booking-slot">
+                    <div class="slot-time">6:00pm - 10:00pm</div>
+                    <div class="slot-rule">隔天取餐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Section -->
+    <section class="social-section">
+        <div class="container">
+            <p class="social-text">標記我們 @韓式飯捲 展示您的飯捲</p>
+        </div>
+    </section>
+
+    <!-- 購物車詳情視窗 -->
+    <div id="cart-modal" class="cart-modal" style="display: none;">
+        <div class="cart-modal-backdrop" onclick="closeCartModal()"></div>
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3>購物車詳情</h3>
+                <button class="cart-close-btn" onclick="closeCartModal()">✕</button>
+            </div>
+            <div class="cart-modal-body" id="cart-modal-body">
+                <!-- 購物車內容將在這裡動態生成 -->
+            </div>
+            <div class="cart-modal-footer">
+                <div class="cart-total">
+                    <strong>總計: NT$ <span id="cart-total-amount">0</span></strong>
+                </div>
+                <button class="cart-checkout-btn" onclick="proceedToCheckout()">前往結帳</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 飯捲男子김밥남자. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 模擬菜單數據
+        const menuData = [
+            {
+                id: 1,
+                name: '蔬菜多多',
+                description: '豐富蔬菜，清爽健康',
+                price: 45,
+                category: '韓式飯捲',
+                image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=280&fit=crop'
+            },
+            {
+                id: 2,
+                name: '油揚豆皮',
+                description: '香脆豆皮，素食首選',
+                price: 55,
+                category: '韓式飯捲',
+                image: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&h=280&fit=crop'
+            },
+            {
+                id: 3,
+                name: '辣炒豬肉',
+                description: '韓式辣炒豬肉，香辣過癮',
+                price: 45,
+                category: '韓式飯捲',
+                image: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&h=280&fit=crop'
+            },
+            {
+                id: 4,
+                name: '釜山辣魚板',
+                description: '釜山特色辣魚板，Q彈有勁',
+                price: 45,
+                category: '韓式飯捲',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=280&fit=crop'
+            },
+            {
+                id: 5,
+                name: '醬油炸雞',
+                description: '韓式醬油炸雞，外酥內嫩',
+                price: 45,
+                category: '韓式飯捲',
+                image: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=280&fit=crop'
+            },
+            {
+                id: 6,
+                name: '清爽鮪魚',
+                description: '新鮮鮪魚，清爽不膩',
+                price: 45,
+                category: '韓式飯捲',
+                image: 'https://images.unsplash.com/photo-1562967914-608f82629710?w=400&h=280&fit=crop'
+            },
+            {
+                id: 7,
+                name: '德式燻腸',
+                description: '德式燻腸，香氣濃郁',
+                price: 45,
+                category: '韓式飯捲',
+                image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=280&fit=crop'
+            },
+            {
+                id: 8,
+                name: '香濃起士',
+                description: '濃郁起士，奶香十足',
+                price: 45,
+                category: '韓式飯捲',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=280&fit=crop'
+            }
+        ];
+        
+        let cart = [];
+        let currentCategory = 'all';
+        
+        // 載入菜單
+        function loadMenu() {
+            const menuGrid = document.getElementById('menu-grid');
+            menuGrid.innerHTML = '';
+            
+            const filteredData = currentCategory === 'all' 
+                ? menuData 
+                : menuData.filter(item => item.category === currentCategory);
+            
+            filteredData.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                menuItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="menu-name">${item.name}</h3>
+                        <p class="menu-description">${item.description}</p>
+                        <div class="menu-price">NT$ ${item.price}</div>
+                        <button class="add-to-cart" onclick="addToCart(${item.id})">加入購物車</button>
+                    </div>
+                `;
+                menuGrid.appendChild(menuItem);
+            });
+        }
+        
+        // 加入購物車
+        function addToCart(itemId) {
+            const item = menuData.find(i => i.id === itemId);
+            if (item) {
+                const existingItem = cart.find(i => i.id === itemId);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({...item, quantity: 1});
+                }
+                showNotification(`${item.name} 已加入購物車！`);
+            }
+        }
+        
+        // 顯示購物車
+        function showCart() {
+            if (cart.length === 0) {
+                showNotification('購物車是空的');
+                return;
+            }
+            
+            openCartModal();
+        }
+        
+        // 打開購物車詳情視窗
+        function openCartModal() {
+            const modal = document.getElementById('cart-modal');
+            const modalBody = document.getElementById('cart-modal-body');
+            const totalAmount = document.getElementById('cart-total-amount');
+            
+            // 生成購物車內容
+            let cartHTML = '';
+            cart.forEach((item, index) => {
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">NT$ ${item.price} × ${item.quantity}</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="cart-quantity-btn" onclick="updateCartQuantity(${item.id}, -1)">-</button>
+                            <span class="cart-quantity">${item.quantity}</span>
+                            <button class="cart-quantity-btn" onclick="updateCartQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            modalBody.innerHTML = cartHTML;
+            
+            // 計算總計
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalAmount.textContent = total;
+            
+            // 顯示視窗
+            modal.style.display = 'flex';
+        }
+        
+        // 關閉購物車詳情視窗
+        function closeCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.style.display = 'none';
+        }
+        
+        // 更新購物車數量
+        function updateCartQuantity(itemId, change) {
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== itemId);
+                }
+                openCartModal(); // 重新渲染視窗
+            }
+        }
+        
+        // 前往結帳
+        async function proceedToCheckout() {
+            if (cart.length === 0) {
+                showNotification('購物車是空的');
+                return;
+            }
+
+            try {
+                // 準備訂單數據
+                const orderData = {
+                    items: cart.map(item => ({
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        quantity: item.quantity
+                    })),
+                    total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                    timestamp: new Date().toISOString()
+                };
+
+                // 發送 POST 請求到結帳 API
+                const response = await fetch('http://localhost:5001/checkout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(orderData)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                // 關閉購物車視窗
+                closeCartModal();
+                
+                // 顯示訂單確認
+                showOrderConfirmation(result);
+                
+                // 清空購物車
+                cart = [];
+                
+            } catch (error) {
+                console.error('結帳錯誤:', error);
+                showNotification('結帳失敗，請稍後再試');
+            }
+        }
+        
+        // 顯示訂單確認
+        function showOrderConfirmation(orderData) {
+            // 創建訂單確認模態視窗
+            const modal = document.createElement('div');
+            modal.className = 'order-confirmation-modal';
+            modal.innerHTML = `
+                <div class="order-confirmation-backdrop" onclick="closeOrderConfirmation()"></div>
+                <div class="order-confirmation-content">
+                    <div class="order-confirmation-header">
+                        <h2>訂單確認</h2>
+                        <button class="order-close-btn" onclick="closeOrderConfirmation()">✕</button>
+                    </div>
+                    <div class="order-confirmation-body">
+                        <div class="order-success-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" fill="#4CAF50"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>訂單已成功送出！</h3>
+                        <div class="order-details">
+                            <div class="order-detail-item">
+                                <span class="detail-label">訂單編號：</span>
+                                <span class="detail-value">${orderData.orderNumber || 'ORD-' + Date.now()}</span>
+                            </div>
+                            <div class="order-detail-item">
+                                <span class="detail-label">取餐時間：</span>
+                                <span class="detail-value">${orderData.pickupTime || '請等待確認'}</span>
+                            </div>
+                            <div class="order-detail-item">
+                                <span class="detail-label">訂單總額：</span>
+                                <span class="detail-value">NT$ ${orderData.total || 0}</span>
+                            </div>
+                            <div class="order-detail-item">
+                                <span class="detail-label">訂單狀態：</span>
+                                <span class="detail-value status-pending">處理中</span>
+                            </div>
+                        </div>
+                        <div class="order-items">
+                            <h4>訂單內容：</h4>
+                            <div class="order-items-list">
+                                ${orderData.items ? orderData.items.map(item => `
+                                    <div class="order-item">
+                                        <span class="item-name">${item.name}</span>
+                                        <span class="item-quantity">× ${item.quantity}</span>
+                                        <span class="item-price">NT$ ${item.price * item.quantity}</span>
+                                    </div>
+                                `).join('') : ''}
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn-primary" onclick="closeOrderConfirmation()">確認</button>
+                            <button class="btn-secondary" onclick="printOrder()">列印訂單</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+        
+        // 關閉訂單確認
+        function closeOrderConfirmation() {
+            const modal = document.querySelector('.order-confirmation-modal');
+            if (modal) {
+                document.body.removeChild(modal);
+            }
+        }
+        
+        // 列印訂單
+        function printOrder() {
+            window.print();
+        }
+        
+        // 顯示通知
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #1a1a1a;
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+                z-index: 1001;
+                font-weight: 500;
+                font-size: 14px;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
+        }
+        
+        // 載入店家資訊
+        function loadStoreInfo() {
+            const storeData = {
+                name: '飯捲男子김밥남자',
+                email: 'orders@koreanrolls.com',
+                phone: '02-2345-6789',
+                address: '高雄市仁智街35号'
+            };
+            
+            document.getElementById('store-name').textContent = storeData.name;
+            document.getElementById('store-email').textContent = storeData.email;
+            document.getElementById('store-phone').textContent = storeData.phone;
+            document.getElementById('store-address').textContent = storeData.address;
+        }
+        
+        // 載入預訂/取餐時段
+        function loadBookingSlots() {
+            const timeSlotsData = [
+                {
+                    id: 1,
+                    time: '6:00am - 10:00am',
+                    rule: '當天取餐'
+                },
+                {
+                    id: 2,
+                    time: '6:00pm - 10:00pm',
+                    rule: '隔天取餐'
+                }
+            ];
+            
+            const bookingSlots = document.getElementById('booking-slots');
+            const timeSlotsHTML = timeSlotsData.map(slot => `
+                <div class="booking-slot">
+                    <div class="slot-time">${slot.time}</div>
+                    <div class="slot-rule">${slot.rule}</div>
+                </div>
+            `).join('');
+            
+            bookingSlots.innerHTML = timeSlotsHTML;
+        }
+        
+        // 導航到指定section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // 不再保存section狀態，避免頁面跳轉問題
+            }
+        }
+        
+        // 導航點擊事件
+        document.addEventListener('click', function(e) {
+            // 導航連結點擊
+            if (e.target.classList.contains('nav-link') && e.target.hasAttribute('data-section')) {
+                e.preventDefault();
+                const sectionId = e.target.getAttribute('data-section');
+                scrollToSection(sectionId);
+            }
+            
+            // 分類標籤切換
+            if (e.target.classList.contains('category-tab')) {
+                const tab = e.target;
+                const category = tab.getAttribute('data-category');
+                
+                // 更新標籤狀態
+                document.querySelectorAll('.category-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                tab.classList.add('active');
+                
+                // 更新當前分類
+                currentCategory = category;
+                loadMenu();
+                
+                // 儲存當前分類到localStorage
+                localStorage.setItem('currentCategory', category);
+            }
+        });
+
+        // 監聽來自後台的消息更新
+        window.addEventListener('message', function(event) {
+            console.log('前台收到後台更新消息:', event.data);
+            
+            if (event.data.type === 'storefront_updated') {
+                const storeData = event.data.data;
+                console.log('更新餐廳資訊:', storeData);
+                
+                // 更新餐廳資訊顯示
+                if (storeData.name) {
+                    const nameElement = document.getElementById('store-name');
+                    if (nameElement) {
+                        nameElement.textContent = storeData.name;
+                        console.log('店名已更新為:', storeData.name);
+                    } else {
+                        console.error('找不到店名元素 #store-name');
+                    }
+                }
+                if (storeData.phone) {
+                    const phoneElement = document.getElementById('store-phone');
+                    if (phoneElement) {
+                        phoneElement.textContent = storeData.phone;
+                        console.log('電話已更新為:', storeData.phone);
+                    }
+                }
+                if (storeData.address) {
+                    const addressElement = document.getElementById('store-address');
+                    if (addressElement) {
+                        addressElement.textContent = storeData.address;
+                        console.log('地址已更新為:', storeData.address);
+                    }
+                }
+                if (storeData.email) {
+                    const emailElement = document.getElementById('store-email');
+                    if (emailElement) {
+                        emailElement.textContent = storeData.email;
+                        console.log('Email已更新為:', storeData.email);
+                    }
+                }
+                
+                // 更新頁面標題
+                if (storeData.name) {
+                    document.title = storeData.name;
+                    console.log('頁面標題已更新為:', storeData.name);
+                }
+                
+                // 更新飯捲男子김밥남자內容
+                if (storeData.heroTitle) {
+                    const titleElement = document.querySelector('.hero-title');
+                    if (titleElement) {
+                        titleElement.textContent = storeData.heroTitle;
+                        console.log('主標題已更新為:', storeData.heroTitle);
+                    }
+                }
+                if (storeData.heroSubtitle) {
+                    const subtitleElement = document.querySelector('.hero-subtitle');
+                    if (subtitleElement) {
+                        subtitleElement.textContent = storeData.heroSubtitle;
+                        console.log('副標題已更新為:', storeData.heroSubtitle);
+                    }
+                }
+                if (storeData.heroDescription) {
+                    const descriptionElement = document.querySelector('.hero-description');
+                    if (descriptionElement) {
+                        descriptionElement.textContent = storeData.heroDescription;
+                        console.log('描述文字已更新為:', storeData.heroDescription);
+                    }
+                }
+                
+                console.log('前台餐廳資訊已更新完成');
+            }
+        });
+
+        // 頁面載入時初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('頁面載入完成，開始初始化...');
+            
+            // 立即確保頁面在頂部
+            window.scrollTo(0, 0);
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+            
+            // 清理所有可能造成跳轉的localStorage數據
+            localStorage.removeItem('currentSection');
+            localStorage.removeItem('currentCategory');
+            console.log('已清理localStorage數據');
+            
+            // 載入數據（延遲載入避免跳轉）
+            setTimeout(() => {
+                console.log('開始載入數據...');
+                try {
+                    loadMenu();
+                    loadStoreInfo();
+                    loadBookingSlots();
+                    console.log('數據載入完成');
+                } catch (error) {
+                    console.error('數據載入錯誤:', error);
+                }
+            }, 1000);
+        });
+        
+        // 額外的保護措施
+        window.addEventListener('load', function() {
+            console.log('頁面完全載入，再次確保位置');
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>

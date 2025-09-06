@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i18n Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+        button { padding: 10px 20px; margin: 10px 5px; background: #2196f3; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>i18n 快速排錯測試</h1>
+    
+    <button onclick="runDebug()">執行排錯檢查</button>
+    <button onclick="testLanguageSwitch()">測試語言切換</button>
+    
+    <div id="results"></div>
+    
+    <script>
+        function runDebug() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<h2>檢查中...</h2>';
+            
+            setTimeout(() => {
+                // 檢查三個關鍵值
+                const currentLang = window.languageManager?.currentLanguage;
+                const zhTWRole = window.languageResources?.['zh-TW']?.['userMgmt.field.role'];
+                const getTextResult = window.languageManager?.getText('userMgmt.field.role');
+                
+                let html = '<h2>排錯結果：</h2>';
+                
+                // 1. currentLanguage 檢查
+                html += `<div class="result ${currentLang === 'zh-TW' ? 'success' : 'error'}">
+                    <strong>1. currentLanguage:</strong> ${currentLang || 'undefined'}
+                    ${currentLang === 'zh-TW' ? '✅ 正確' : '❌ 應該是 zh-TW'}
+                </div>`;
+                
+                // 2. zh-TW 字典檢查
+                html += `<div class="result ${zhTWRole === '角色' ? 'success' : 'error'}">
+                    <strong>2. zh-TW userMgmt.field.role:</strong> ${zhTWRole || 'undefined'}
+                    ${zhTWRole === '角色' ? '✅ 正確' : '❌ 應該是 "角色"'}
+                </div>`;
+                
+                // 3. getText 結果檢查
+                html += `<div class="result ${getTextResult === '角色' ? 'success' : 'error'}">
+                    <strong>3. getText("userMgmt.field.role"):</strong> ${getTextResult || 'undefined'}
+                    ${getTextResult === '角色' ? '✅ 正確' : '❌ 應該是 "角色"'}
+                </div>`;
+                
+                // 額外信息
+                html += `<div class="result">
+                    <strong>4. 額外信息：</strong><br>
+                    - languageResources 存在: ${!!window.languageResources}<br>
+                    - languageManager 存在: ${!!window.languageManager}<br>
+                    - 可用語言: ${window.languageResources ? Object.keys(window.languageResources).join(', ') : '無'}<br>
+                    - normalizeLang 函數: ${typeof window.normalizeLang}
+                </div>`;
+                
+                results.innerHTML = html;
+                
+                // Console 輸出
+                console.log('=== i18n 快速排錯結果 ===');
+                console.log('1. currentLanguage:', currentLang);
+                console.log('2. zh-TW userMgmt.field.role:', zhTWRole);
+                console.log('3. getText result:', getTextResult);
+                console.log('4. languageResources:', window.languageResources);
+                console.log('5. languageManager:', window.languageManager);
+                
+            }, 1000);
+        }
+        
+        function testLanguageSwitch() {
+            if (!window.languageManager) {
+                alert('languageManager 未載入');
+                return;
+            }
+            
+            const results = document.getElementById('results');
+            results.innerHTML = '<h2>測試語言切換...</h2>';
+            
+            // 切換到英文
+            window.languageManager.setLanguage('en');
+            setTimeout(() => {
+                const enResult = window.languageManager.getText('userMgmt.field.role');
+                console.log('切換到英文後:', enResult);
+                
+                // 切換回中文
+                window.languageManager.setLanguage('zh-TW');
+                setTimeout(() => {
+                    const zhResult = window.languageManager.getText('userMgmt.field.role');
+                    console.log('切換回中文後:', zhResult);
+                    
+                    results.innerHTML = `
+                        <h2>語言切換測試結果：</h2>
+                        <div class="result">
+                            <strong>英文狀態:</strong> ${enResult}<br>
+                            <strong>中文狀態:</strong> ${zhResult}
+                        </div>
+                    `;
+                }, 500);
+            }, 500);
+        }
+    </script>
+    
+    <!-- 載入 i18n 腳本 -->
+    <script src="/js/i18n-guard.js"></script>
+    <script src="language-resources.js"></script>
+    <script src="/js/bootstrap-lang.js"></script>
+    <script src="/js/init-user-management.js"></script>
+</body>
+</html>

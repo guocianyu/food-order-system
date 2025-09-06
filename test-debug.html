@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Language Test</title>
+    <script src="client/public/language-resources.js"></script>
+</head>
+<body>
+    <h1>Debug Language Test</h1>
+    
+    <div>
+        <h2 data-lang="user-settings">User Settings</h2>
+        <button data-lang="save-changes">Save Changes</button>
+        <label data-lang="user-name">User Name *</label>
+        <label data-lang="account-email">Account (Email/ID) *</label>
+        <label data-lang="current-password">Current Password</label>
+        <label data-lang="new-password">New Password</label>
+        <label data-lang="confirm-password">Confirm New Password</label>
+        <h4 data-lang="forgot-password">Forgot Password?</h4>
+        <p data-lang="forgot-password-desc">If you forgot your password, you can reset it via email.</p>
+        <button data-lang="send-reset-email">Send Password Reset Email</button>
+    </div>
+    
+    <div>
+        <button onclick="testLanguage('en')">Test English</button>
+        <button onclick="testLanguage('zh-TW')">Test Chinese</button>
+        <button onclick="showCurrentLanguage()">Show Current Language</button>
+        <button onclick="forceUpdate()">Force Update</button>
+        <button onclick="debugElements()">Debug Elements</button>
+    </div>
+    
+    <div id="debug"></div>
+    
+    <script>
+        // Initialize language manager
+        window.languageManager = new LanguageManager();
+        console.log('Language manager initialized');
+        
+        function testLanguage(lang) {
+            console.log('Testing language:', lang);
+            window.languageManager.setLanguage(lang);
+            window.languageManager.updateLanguage();
+        }
+        
+        function showCurrentLanguage() {
+            console.log('Current language:', window.languageManager.currentLanguage);
+            document.getElementById('debug').innerHTML = 'Current language: ' + window.languageManager.currentLanguage;
+        }
+        
+        function forceUpdate() {
+            console.log('Force updating language');
+            window.languageManager.updateLanguage();
+        }
+        
+        function debugElements() {
+            const elements = document.querySelectorAll('[data-lang]');
+            console.log('Found elements:', elements.length);
+            elements.forEach(el => {
+                console.log(`Element: ${el.getAttribute('data-lang')} = "${el.textContent}"`);
+            });
+        }
+        
+        // Test on page load
+        setTimeout(() => {
+            console.log('Page loaded, testing language manager');
+            showCurrentLanguage();
+            debugElements();
+            forceUpdate();
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Notification Translation Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .test-btn {
+            padding: 8px 16px;
+            margin: 5px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .test-btn:hover {
+            background: #218838;
+        }
+        .test-btn.error {
+            background: #dc3545;
+        }
+        .test-btn.error:hover {
+            background: #c82333;
+        }
+        .test-btn.warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        .test-btn.warning:hover {
+            background: #e0a800;
+        }
+        .current-lang {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .instructions {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>React Notification Translation Test</h1>
+        
+        <div class="instructions">
+            <h3>測試說明</h3>
+            <p>1. 訪問 <a href="http://localhost:3000" target="_blank">http://localhost:3000</a> 打開前台頁面</p>
+            <p>2. 訪問 <a href="http://localhost:3000/admin-login" target="_blank">http://localhost:3000/admin-login</a> 打開管理員登入頁面</p>
+            <p>3. 在頁面中切換語言，然後觸發各種通知訊息</p>
+            <p>4. 觀察通知訊息是否正確翻譯</p>
+        </div>
+
+        <div class="test-section">
+            <h3>前台測試步驟</h3>
+            <ol>
+                <li>訪問首頁，點擊右上角語言切換按鈕</li>
+                <li>切換到英文，然後點擊「加入購物車」按鈕</li>
+                <li>觀察通知訊息是否顯示英文</li>
+                <li>切換到中文，重複測試</li>
+                <li>測試購物車為空時的警告訊息</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h3>後台測試步驟</h3>
+            <ol>
+                <li>訪問管理員登入頁面</li>
+                <li>切換語言到英文</li>
+                <li>輸入錯誤的登入資訊，觀察錯誤訊息</li>
+                <li>輸入正確的登入資訊（admin/admin123），觀察成功訊息</li>
+                <li>切換到中文，重複測試</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h3>預期結果</h3>
+            <ul>
+                <li><strong>英文頁面</strong>：所有通知訊息應顯示英文</li>
+                <li><strong>中文頁面</strong>：所有通知訊息應顯示中文</li>
+                <li><strong>語言切換</strong>：通知訊息應即時更新語言</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>測試的通知類型</h3>
+            <ul>
+                <li><strong>成功訊息</strong>：登入成功、訂單提交成功、商品加入購物車</li>
+                <li><strong>錯誤訊息</strong>：登入失敗、訂單提交失敗、設定載入失敗</li>
+                <li><strong>警告訊息</strong>：購物車為空</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>快速測試按鈕</h3>
+            <p>點擊以下按鈕測試不同的通知類型（需要先訪問對應頁面）：</p>
+            <button class="test-btn" onclick="window.open('http://localhost:3000', '_blank')">打開前台首頁</button>
+            <button class="test-btn" onclick="window.open('http://localhost:3000/menu', '_blank')">打開菜單頁面</button>
+            <button class="test-btn" onclick="window.open('http://localhost:3000/admin-login', '_blank')">打開管理員登入</button>
+            <button class="test-btn" onclick="window.open('http://localhost:3000/admin/dashboard', '_blank')">打開管理後台</button>
+        </div>
+    </div>
+
+    <script>
+        console.log('React Notification Translation Test Page');
+        console.log('請按照上述步驟測試通知訊息的語言切換功能');
+    </script>
+</body>
+</html>

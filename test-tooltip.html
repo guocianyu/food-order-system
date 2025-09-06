@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tooltip 測試</title>
+    <style>
+        .category-tab {
+            position: relative;
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 10px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+        
+        .category-tab:hover {
+            background: #e0e0e0;
+            color: #374151;
+        }
+        
+        .category-tab.active {
+            background: #007bff;
+            color: white;
+        }
+        
+        .category-tab .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(51, 51, 51, 0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            margin-bottom: 8px;
+            pointer-events: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-tab .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid transparent;
+            border-top-color: rgba(51, 51, 51, 0.8);
+        }
+        
+        .category-tab:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tooltip 功能測試</h1>
+    
+    <div class="test-section">
+        <h2>基本 Tooltip 測試</h2>
+        <p>將滑鼠懸浮在下面的標籤上，應該會顯示 tooltip：</p>
+        
+        <div class="category-tab" data-category="全部">
+            全部
+            <div class="tooltip">雙擊編輯名稱</div>
+        </div>
+        
+        <div class="category-tab" data-category="韓式飯捲">
+            韓式飯捲
+            <div class="tooltip">雙擊編輯名稱</div>
+        </div>
+        
+        <div class="category-tab" data-category="點心">
+            點心
+            <div class="tooltip">雙擊編輯名稱</div>
+        </div>
+        
+        <div class="category-tab active" data-category="韓式健康茶">
+            韓式健康茶
+            <div class="tooltip">雙擊編輯名稱</div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>螢幕尺寸檢測</h2>
+        <p>當前螢幕寬度: <span id="screen-width"></span>px</p>
+        <p>是否為手機版: <span id="is-mobile"></span></p>
+        <p>Tooltip 應該顯示: <span id="should-show-tooltip"></span></p>
+    </div>
+
+    <script>
+        function isMobile() {
+            return window.innerWidth <= 480;
+        }
+        
+        function updateScreenInfo() {
+            document.getElementById('screen-width').textContent = window.innerWidth;
+            document.getElementById('is-mobile').textContent = isMobile() ? '是' : '否';
+            document.getElementById('should-show-tooltip').textContent = isMobile() ? '否' : '是';
+        }
+        
+        // 初始化
+        updateScreenInfo();
+        
+        // 監聽視窗大小變化
+        window.addEventListener('resize', updateScreenInfo);
+        
+        // 添加點擊事件來測試
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有 active 類
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                // 添加 active 類到當前標籤
+                this.classList.add('active');
+                console.log('點擊了分類:', this.getAttribute('data-category'));
+            });
+        });
+    </script>
+</body>
+</html>

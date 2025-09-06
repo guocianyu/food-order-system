@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分類刪除功能測試</title>
+    <style>
+        .category-tab {
+            position: relative;
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 10px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px !important;
+            font-weight: 500;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+        
+        .category-tab:hover {
+            background: #e0e0e0;
+            color: #374151;
+        }
+        
+        .category-tab.active {
+            background: #007bff;
+            color: white;
+        }
+        
+        .category-tab .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(51, 51, 51, 0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            margin-bottom: 8px;
+            pointer-events: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-tab .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid transparent;
+            border-top-color: rgba(51, 51, 51, 0.8);
+        }
+        
+        .category-tab:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 分類標籤刪除按鈕樣式 */
+        .category-tab .delete-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-tab .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .category-tab:hover .delete-btn {
+            display: flex;
+        }
+
+        /* 隱藏 "全部" 標籤的刪除按鈕 */
+        .category-tab[data-category="all"] .delete-btn {
+            display: none !important;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14px !important;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        * {
+            font-size: 14px !important;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .add-category-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px 20px;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px !important;
+            font-weight: 500;
+            transition: all 0.2s;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            filter: none !important;
+        }
+
+        .add-category-btn:hover {
+            background: #0056b3;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            filter: none !important;
+        }
+
+        .add-category-input {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 400;
+            color: #1a1a1a;
+            outline: none;
+            min-width: 120px;
+            margin: 10px;
+            transition: all 0.2s;
+            font-family: inherit;
+            box-shadow: none !important;
+        }
+
+        .add-category-input:focus {
+            border-color: #1a1a1a;
+            box-shadow: none;
+        }
+
+        .add-category-input::placeholder {
+            color: #999999;
+        }
+    </style>
+</head>
+<body>
+    <h1>分類刪除功能測試</h1>
+    
+    <div class="test-section">
+        <h2>分類管理</h2>
+        <p>將滑鼠懸浮在分類標籤上可以看到刪除按鈕（×）。點擊標籤可以切換分類，雙擊可以編輯名稱。</p>
+        
+        <div id="categoryTabs">
+            <div class="category-tab active" data-category="all">全部
+                <div class="tooltip">雙擊編輯名稱</div>
+            </div>
+        </div>
+        
+        <button class="add-category-btn" id="add-category-btn">+ 新增分類</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>操作說明</h2>
+        <ul>
+            <li><strong>新增分類</strong>：點擊 "新增分類" 按鈕，輸入名稱後按 Enter 確認</li>
+            <li><strong>編輯分類</strong>：雙擊分類標籤進入編輯模式</li>
+            <li><strong>刪除分類</strong>：將滑鼠懸浮在分類標籤上，點擊右上角的 × 按鈕</li>
+            <li><strong>切換分類</strong>：點擊分類標籤切換到該分類</li>
+        </ul>
+    </div>
+
+    <script>
+        let categories = ['韓式飯捲', '點心', '韓式健康茶'];
+        
+        function createCategoryTab(category) {
+            const tab = document.createElement('div');
+            tab.className = 'category-tab';
+            tab.setAttribute('data-category', category);
+            tab.textContent = category;
+            
+            // 添加 tooltip
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.textContent = '雙擊編輯名稱';
+            tab.appendChild(tooltip);
+            
+            // 添加刪除按鈕（除了 "全部" 標籤）
+            if (category !== 'all') {
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.innerHTML = '×';
+                deleteBtn.title = '刪除分類';
+                tab.appendChild(deleteBtn);
+                
+                // 刪除按鈕點擊事件
+                deleteBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    deleteCategory(category);
+                });
+            }
+            
+            // 點擊切換分類
+            tab.addEventListener('click', function(e) {
+                // 移除所有active類
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                // 添加active類到當前標籤
+                this.classList.add('active');
+                console.log('切換到分類:', category);
+            });
+            
+            // 雙擊編輯分類
+            tab.addEventListener('dblclick', function(e) {
+                e.stopPropagation();
+                editCategory(this);
+            });
+            
+            return tab;
+        }
+        
+        function deleteCategory(categoryName) {
+            if (confirm(`確定要刪除分類 "${categoryName}" 嗎？`)) {
+                // 從數組中移除
+                const index = categories.indexOf(categoryName);
+                if (index > -1) {
+                    categories.splice(index, 1);
+                }
+                
+                // 重新載入分類標籤
+                loadCategoryTabs();
+                
+                console.log(`已刪除分類: ${categoryName}`);
+                alert(`分類 "${categoryName}" 已刪除`);
+            }
+        }
+        
+        function editCategory(tab) {
+            const currentName = tab.getAttribute('data-category');
+            const newName = prompt('請輸入新的分類名稱:', currentName);
+            
+            if (newName && newName !== currentName) {
+                // 更新數組
+                const index = categories.indexOf(currentName);
+                if (index > -1) {
+                    categories[index] = newName;
+                }
+                
+                // 重新載入分類標籤
+                loadCategoryTabs();
+                
+                console.log(`分類已重命名: ${currentName} -> ${newName}`);
+            }
+        }
+        
+        function loadCategoryTabs() {
+            const categoryTabs = document.getElementById('categoryTabs');
+            const allTab = categoryTabs.querySelector('[data-category="all"]');
+            
+            // 清空現有標籤（保留"全部"標籤）
+            categoryTabs.innerHTML = '';
+            categoryTabs.appendChild(allTab);
+            
+            // 添加分類標籤
+            categories.forEach(category => {
+                const tab = createCategoryTab(category);
+                categoryTabs.appendChild(tab);
+            });
+        }
+        
+        function startAddCategory() {
+            const categoryTabs = document.getElementById('categoryTabs');
+            const addBtn = document.getElementById('add-category-btn');
+            
+            // 創建輸入框
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'add-category-input';
+            input.placeholder = '輸入新分類名稱';
+            input.maxLength = 20;
+            
+            // 插入到標籤列表最後
+            categoryTabs.appendChild(input);
+            
+            // 隱藏新增按鈕
+            addBtn.style.display = 'none';
+            
+            // 聚焦並選取
+            input.focus();
+            
+            // 處理鍵盤事件
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const name = input.value.trim();
+                    if (name && !categories.includes(name)) {
+                        categories.push(name);
+                        loadCategoryTabs();
+                        console.log('已新增分類:', name);
+                        alert(`已新增分類: ${name}`);
+                    } else if (categories.includes(name)) {
+                        alert('分類名稱已存在');
+                    }
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    input.remove();
+                    addBtn.style.display = 'inline-flex';
+                }
+            });
+            
+            // 失去焦點時取消
+            input.addEventListener('blur', function() {
+                input.remove();
+                addBtn.style.display = 'inline-flex';
+            });
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCategoryTabs();
+            
+            // 新增分類按鈕事件
+            document.getElementById('add-category-btn').addEventListener('click', startAddCategory);
+        });
+    </script>
+</body>
+</html>

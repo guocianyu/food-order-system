@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  restaurant-app:
+    build: .
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=production
+      - PORT=5001
+      - JWT_SECRET=your_production_jwt_secret_change_this
+      - DATABASE_URL=/app/data/restaurant.db
+    volumes:
+      - restaurant_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  restaurant_data:

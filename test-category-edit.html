@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分類編輯測試</title>
+    <style>
+        .category-tab {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 4px;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+        .category-tab:hover {
+            background: #e0e0e0;
+        }
+        .category-tab.editing {
+            background: #fff;
+            border: 2px solid #007bff;
+        }
+        .category-edit-input {
+            background: transparent;
+            border: 2px solid #1a1a1a;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #1a1a1a;
+            outline: none;
+            min-width: 80px;
+            max-width: 200px;
+            width: 100%;
+        }
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            margin-bottom: 5px;
+        }
+        .category-tab:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <h1>分類編輯測試</h1>
+    <div id="category-tabs">
+        <div class="category-tab" data-category="韓式飯捲">韓式飯捲</div>
+        <div class="category-tab" data-category="點心">點心</div>
+        <div class="category-tab" data-category="韓式健康茶">韓式健康茶</div>
+    </div>
+
+    <script>
+        // 創建分類標籤
+        function createCategoryTab(category) {
+            const tab = document.createElement('div');
+            tab.className = 'category-tab';
+            tab.setAttribute('data-category', category);
+            tab.textContent = category;
+            
+            // 添加 tooltip
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.textContent = '雙擊編輯名稱';
+            tab.appendChild(tooltip);
+            
+            // 雙擊進入編輯模式
+            tab.addEventListener('dblclick', function(e) {
+                e.stopPropagation();
+                startEditCategory(this);
+            });
+            
+            return tab;
+        }
+
+        // 開始編輯分類
+        function startEditCategory(tab) {
+            // 獲取實際的分類名稱，排除 tooltip 文字
+            const currentName = tab.getAttribute('data-category') || tab.textContent.replace('雙擊編輯名稱', '').trim();
+            const oldName = currentName; // 保存原始名稱
+            
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentName;
+            input.maxLength = 20;
+            input.className = 'category-edit-input';
+            
+            // 替換文字為輸入框
+            tab.innerHTML = '';
+            tab.appendChild(input);
+            tab.classList.add('editing');
+            
+            // 選取文字並聚焦
+            input.focus();
+            input.select();
+            
+            // 處理鍵盤事件
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveCategoryEdit(tab, input.value.trim(), oldName);
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    cancelCategoryEdit(tab, oldName);
+                }
+            });
+            
+            // 失去焦點時保存
+            input.addEventListener('blur', function() {
+                saveCategoryEdit(tab, input.value.trim(), oldName);
+            });
+        }
+
+        // 保存分類編輯
+        async function saveCategoryEdit(tab, newName, oldName) {
+            if (!newName || newName === oldName) {
+                cancelCategoryEdit(tab, oldName);
+                return;
+            }
+            
+            // 更新標籤
+            tab.textContent = newName;
+            tab.setAttribute('data-category', newName);
+            tab.classList.remove('editing');
+            
+            // 重新添加 tooltip
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.textContent = '雙擊編輯名稱';
+            tab.appendChild(tooltip);
+            
+            // 重新添加雙擊事件
+            tab.addEventListener('dblclick', function(e) {
+                e.stopPropagation();
+                startEditCategory(this);
+            });
+            
+            console.log(`分類名稱已更新：${oldName} -> ${newName}`);
+        }
+
+        // 取消分類編輯
+        function cancelCategoryEdit(tab, oldName) {
+            tab.textContent = oldName;
+            tab.setAttribute('data-category', oldName);
+            tab.classList.remove('editing');
+            
+            // 重新添加 tooltip
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.textContent = '雙擊編輯名稱';
+            tab.appendChild(tooltip);
+            
+            // 重新添加雙擊事件
+            tab.addEventListener('dblclick', function(e) {
+                e.stopPropagation();
+                startEditCategory(this);
+            });
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('測試頁面載入完成');
+            
+            // 為現有的分類標籤添加事件監聽器
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                // 添加 tooltip
+                const tooltip = document.createElement('div');
+                tooltip.className = 'tooltip';
+                tooltip.textContent = '雙擊編輯名稱';
+                tab.appendChild(tooltip);
+                
+                // 添加雙擊事件
+                tab.addEventListener('dblclick', function(e) {
+                    e.stopPropagation();
+                    startEditCategory(this);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

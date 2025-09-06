@@ -1,0 +1,33 @@
+{
+  "name": "restaurant-booking-server",
+  "version": "1.0.0",
+  "description": "餐廳預訂系統後端",
+  "main": "simpleServer.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node simpleServer.js",
+    "dev": "nodemon server.js",
+    "init-db": "node -e \"require('./database').initDatabase().then(() => console.log('資料庫初始化完成')).catch(console.error)\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^7.0.3",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "keywords": [
+    "restaurant",
+    "booking",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>簡單語言切換測試</title>
+    <script src="language-resources.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .language-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .language-btn:hover {
+            background: #0056b3;
+        }
+        .debug-info {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>簡單語言切換測試</h1>
+    
+    <div class="test-section">
+        <h2>調試信息</h2>
+        <div class="debug-info">
+            <p>LanguageManager 是否存在: <span id="manager-exists">檢查中...</span></p>
+            <p>當前語言: <span id="current-lang">檢查中...</span></p>
+            <p>語言資源是否加載: <span id="resources-loaded">檢查中...</span></p>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>語言切換按鈕</h2>
+        <button class="language-btn" data-lang-switch="zh-TW">繁體中文</button>
+        <button class="language-btn" data-lang-switch="en">English</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>測試文本</h2>
+        <p data-lang="admin-title">訂單後台系統</p>
+        <p data-lang="dashboard">儀表板</p>
+        <p data-lang="orders">訂單管理</p>
+        <p data-lang="menu">菜單管理</p>
+        <p data-lang="customers">客戶管理</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('頁面加載完成');
+            
+            // 檢查 LanguageManager
+            const managerExists = typeof window.languageManager !== 'undefined';
+            document.getElementById('manager-exists').textContent = managerExists ? '是' : '否';
+            
+            if (managerExists) {
+                document.getElementById('current-lang').textContent = window.languageManager.currentLanguage;
+                console.log('當前語言:', window.languageManager.currentLanguage);
+            }
+            
+            // 檢查語言資源
+            const resourcesLoaded = typeof languageResources !== 'undefined';
+            document.getElementById('resources-loaded').textContent = resourcesLoaded ? '是' : '否';
+            
+            if (resourcesLoaded) {
+                console.log('語言資源已加載:', Object.keys(languageResources));
+            }
+            
+            // 測試語言切換
+            document.querySelectorAll('[data-lang-switch]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const lang = this.getAttribute('data-lang-switch');
+                    console.log('點擊語言切換:', lang);
+                    
+                    if (window.languageManager) {
+                        window.languageManager.setLanguage(lang);
+                        console.log('語言已切換到:', lang);
+                        document.getElementById('current-lang').textContent = lang;
+                    } else {
+                        console.error('LanguageManager 未初始化');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

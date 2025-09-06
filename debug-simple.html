@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分類編輯調試</title>
+    <style>
+        .category-tab {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 4px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .category-tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .category-tab.active {
+            background: #007bff;
+            color: white;
+        }
+        
+        .category-tab.editing {
+            background: #fff;
+            border: 2px solid #007bff;
+        }
+        
+        .category-edit-input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: inherit;
+            width: 100%;
+            padding: 0;
+        }
+        
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        
+        .category-tab:hover .tooltip {
+            opacity: 1;
+        }
+        
+        .edit-hint {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <h1>分類編輯調試</h1>
+    
+    <div id="category-tabs">
+        <div class="category-tab active" data-category="all">全部</div>
+    </div>
+    
+    <div id="debug-info">
+        <h3>調試信息：</h3>
+        <div id="debug-log"></div>
+    </div>
+    
+    <script>
+        let menuItems = [
+            { id: 1, name: '測試項目1', category: '韓式飯捲' },
+            { id: 2, name: '測試項目2', category: '點心' },
+            { id: 3, name: '測試項目3', category: '韓式健康茶' }
+        ];
+        
+        function log(message) {
+            const debugLog = document.getElementById('debug-log');
+            const time = new Date().toLocaleTimeString();
+            debugLog.innerHTML += `<div>[${time}] ${message}</div>`;
+            console.log(message);
+        }
+        
+        // 檢測是否為手機版
+        function isMobile() {
+            return window.innerWidth <= 480;
+        }
+        
+        // 創建分類標籤
+        function createCategoryTab(category) {
+            log(`創建分類標籤: ${category}`);
+            
+            const tab = document.createElement('div');
+            tab.className = 'category-tab';
+            tab.setAttribute('data-category', category);
+            tab.textContent = category;
+            
+            // 添加 tooltip（僅非手機版）
+            const isMobileDevice = isMobile();
+            log(`是否為手機版: ${isMobileDevice}`);
+            
+            if (!isMobileDevice) {
+                const tooltip = document.createElement('div');
+                tooltip.className = 'tooltip';
+                tooltip.textContent = '雙擊編輯名稱';
+                tab.appendChild(tooltip);
+                log(`已添加 tooltip 到分類: ${category}`);
+            }
+            
+            // 點擊切換分類
+            tab.addEventListener('click', function(e) {
+                log(`點擊分類: ${category}`);
+                // 如果正在編輯，不處理點擊事件
+                if (this.classList.contains('editing')) {
+                    log('正在編輯中，忽略點擊');
+                    return;
+                }
+                
+                // 移除所有active類
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                // 添加active類到當前標籤
+                this.classList.add('active');
+                log(`已激活分類: ${category}`);
+            });
+
+            // 雙擊進入編輯模式
+            tab.addEventListener('dblclick', function(e) {
+                log(`雙擊分類: ${category}`);
+                e.stopPropagation();
+                startEditCategory(this);
+            });
+
+            return tab;
+        }
+        
+        // 開始編輯分類
+        function startEditCategory(tab) {
+            log('開始編輯分類');
+            
+            // 獲取實際的分類名稱，排除 tooltip 文字
+            const currentName = tab.getAttribute('data-category') || tab.textContent.replace('雙擊編輯名稱', '').trim();
+            const oldName = currentName; // 保存原始名稱
+            
+            log(`當前名稱: ${currentName}, 原始名稱: ${oldName}`);
+            
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentName;
+            input.maxLength = 20;
+            input.className = 'category-edit-input';
+            
+            // 替換文字為輸入框
+            tab.innerHTML = '';
+            tab.appendChild(input);
+            tab.classList.add('editing');
+            
+            log('已創建輸入框並進入編輯模式');
+            
+            // 選取文字並聚焦
+            input.focus();
+            input.select();
+            
+            // 處理鍵盤事件
+            input.addEventListener('keydown', function(e) {
+                log(`按鍵: ${e.key}`);
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    log('按 Enter 保存');
+                    saveCategoryEdit(tab, input.value.trim(), oldName);
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    log('按 Escape 取消');
+                    cancelCategoryEdit(tab, currentName);
+                }
+            });
+            
+            // 處理失焦事件
+            input.addEventListener('blur', function() {
+                const newValue = input.value.trim();
+                log(`失焦，新值: ${newValue}, 原值: ${currentName}`);
+                if (newValue !== currentName) {
+                    saveCategoryEdit(tab, newValue, oldName);
+                } else {
+                    cancelCategoryEdit(tab, currentName);
+                }
+            });
+        }
+        
+        // 保存分類編輯
+        function saveCategoryEdit(tab, newName, oldName) {
+            log(`保存分類編輯: ${oldName} -> ${newName}`);
+            
+            // 更新標籤
+            tab.textContent = newName;
+            tab.setAttribute('data-category', newName);
+            tab.classList.remove('editing');
+            
+            log('已更新標籤');
+        }
+        
+        // 取消分類編輯
+        function cancelCategoryEdit(tab, originalName) {
+            log(`取消分類編輯，恢復為: ${originalName}`);
+            tab.textContent = originalName;
+            tab.classList.remove('editing');
+        }
+        
+        // 載入分類標籤
+        function loadCategoryTabs() {
+            log('載入分類標籤');
+            const categoryTabs = document.getElementById('category-tabs');
+            if (!categoryTabs) {
+                log('找不到 category-tabs 元素');
+                return;
+            }
+
+            // 從菜單項目中提取所有分類
+            const uniqueCategories = [...new Set(menuItems.map(item => item.category))].filter(cat => cat);
+            log(`找到分類: ${uniqueCategories.join(', ')}`);
+            
+            // 清空現有標籤（保留"全部"標籤）
+            const allTab = categoryTabs.querySelector('[data-category="all"]');
+            categoryTabs.innerHTML = '';
+            categoryTabs.appendChild(allTab);
+
+            // 添加分類標籤
+            uniqueCategories.forEach(category => {
+                const tab = createCategoryTab(category);
+                categoryTabs.appendChild(tab);
+            });
+            
+            log('分類標籤載入完成');
+        }
+        
+        // 頁面載入完成後執行
+        document.addEventListener('DOMContentLoaded', function() {
+            log('頁面載入完成');
+            log(`螢幕寬度: ${window.innerWidth}`);
+            log(`是否為手機版: ${isMobile()}`);
+            
+            // 延遲載入分類標籤
+            setTimeout(() => {
+                loadCategoryTabs();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

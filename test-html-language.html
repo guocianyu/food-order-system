@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Language Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .language-switcher {
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .language-btn {
+            padding: 8px 16px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .language-btn:hover {
+            background: #0056b3;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .current-lang {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .debug-info {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HTML Language Switching Test</h1>
+        
+        <div class="language-switcher">
+            <h3>Language Switcher</h3>
+            <button class="language-btn" onclick="switchLanguage('en')">English</button>
+            <button class="language-btn" onclick="switchLanguage('zh-TW')">繁體中文</button>
+            <p>Current Language: <span id="current-lang" class="current-lang">en</span></p>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Elements</h3>
+            <p><strong>User Settings:</strong> <span data-lang="user-settings">User Settings</span></p>
+            <p><strong>Save Changes:</strong> <span data-lang="save-changes">Save Changes</span></p>
+            <p><strong>User Name:</strong> <span data-lang="user-name">User Name</span></p>
+            <p><strong>Account Email:</strong> <span data-lang="account-email">Account (Email/ID)</span></p>
+            <p><strong>Current Password:</strong> <span data-lang="current-password">Current Password</span></p>
+            <p><strong>New Password:</strong> <span data-lang="new-password">New Password</span></p>
+            <p><strong>Confirm Password:</strong> <span data-lang="confirm-password">Confirm New Password</span></p>
+            <p><strong>Forgot Password:</strong> <span data-lang="forgot-password">Forgot Password?</span></p>
+            <p><strong>Send Reset Email:</strong> <span data-lang="send-reset-email">Send Password Reset Email</span></p>
+        </div>
+
+        <div class="test-section">
+            <h3>Debug Information</h3>
+            <div class="debug-info" id="debug-info">
+                Loading...
+            </div>
+        </div>
+    </div>
+
+    <script src="client/public/language-resources.js"></script>
+    <script>
+        function switchLanguage(lang) {
+            console.log('Switching to language:', lang);
+            if (window.languageManager) {
+                window.languageManager.setLanguage(lang);
+                document.getElementById('current-lang').textContent = lang;
+                updateDebugInfo();
+            } else {
+                console.error('LanguageManager not found');
+                document.getElementById('debug-info').innerHTML = 'LanguageManager not found!';
+            }
+        }
+
+        function updateDebugInfo() {
+            const debugInfo = document.getElementById('debug-info');
+            const info = {
+                'LanguageManager exists': !!window.languageManager,
+                'Current language': window.languageManager ? window.languageManager.currentLanguage : 'N/A',
+                'Language resources loaded': !!window.languageResources,
+                'Elements with data-lang': document.querySelectorAll('[data-lang]').length,
+                'Language resources keys': window.languageResources ? Object.keys(window.languageResources).join(', ') : 'N/A'
+            };
+            
+            debugInfo.innerHTML = Object.entries(info)
+                .map(([key, value]) => `${key}: ${value}`)
+                .join('<br>');
+        }
+
+        // 監聽語言變化
+        window.addEventListener('languageChanged', function(event) {
+            console.log('Language changed to:', event.detail.language);
+            document.getElementById('current-lang').textContent = event.detail.language;
+            updateDebugInfo();
+        });
+
+        // 頁面載入完成後初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded');
+            updateDebugInfo();
+            
+            // 等待語言管理器初始化
+            setTimeout(() => {
+                if (window.languageManager) {
+                    document.getElementById('current-lang').textContent = window.languageManager.currentLanguage;
+                    updateDebugInfo();
+                } else {
+                    document.getElementById('debug-info').innerHTML = 'LanguageManager not initialized after timeout!';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

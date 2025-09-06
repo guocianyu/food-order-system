@@ -1,0 +1,144 @@
+/* Admin Login Styles */
+.admin-login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.admin-login-background {
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+}
+
+.admin-login-content {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-login-card {
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.admin-login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.admin-login-title {
+  color: #1a1a1a;
+  margin-bottom: 8px !important;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.admin-login-subtitle {
+  font-size: 14px;
+  color: #666;
+  font-weight: 400;
+}
+
+.admin-login-form {
+  margin-top: 24px;
+}
+
+.admin-login-form .ant-form-item {
+  margin-bottom: 20px;
+}
+
+.admin-login-form .ant-input,
+.admin-login-form .ant-input-password {
+  border-radius: 8px;
+  border: 1px solid #d9d9d9;
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.admin-login-form .ant-input:focus,
+.admin-login-form .ant-input-password:focus,
+.admin-login-form .ant-input-focused,
+.admin-login-form .ant-input-password-focused {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+.admin-login-form .site-form-item-icon {
+  color: #bfbfbf;
+  font-size: 16px;
+}
+
+.admin-login-button {
+  height: 48px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.admin-login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(24, 144, 255, 0.4);
+}
+
+.admin-login-button:active {
+  transform: translateY(0);
+}
+
+.admin-login-footer {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .admin-login-container {
+    padding: 16px;
+  }
+  
+  .admin-login-card {
+    border-radius: 12px;
+  }
+  
+  .admin-login-title {
+    font-size: 24px !important;
+  }
+  
+  .admin-login-form .ant-input,
+  .admin-login-form .ant-input-password {
+    padding: 10px 14px;
+  }
+  
+  .admin-login-button {
+    height: 44px;
+    font-size: 15px;
+  }
+}
+
+/* Animation */
+.admin-login-card {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

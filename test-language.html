@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>語言切換測試</title>
+    <script src="client/public/language-resources.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .language-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .language-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>語言切換功能測試</h1>
+    
+    <div class="test-section">
+        <h2>語言切換按鈕</h2>
+        <button class="language-btn" data-lang-switch="zh-TW">繁體中文</button>
+        <button class="language-btn" data-lang-switch="en">English</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>測試文本</h2>
+        <p data-lang="admin-title">訂單後台系統</p>
+        <p data-lang="dashboard">儀表板</p>
+        <p data-lang="orders">訂單管理</p>
+        <p data-lang="menu">菜單管理</p>
+        <p data-lang="customers">客戶管理</p>
+        <p data-lang="restaurant-name">飯捲男子김밥남자</p>
+        <p data-lang="shopping-cart">購物車</p>
+        <p data-lang="admin-login">管理員登入</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>當前語言狀態</h2>
+        <p id="current-lang">當前語言: <span id="lang-display">繁體中文</span></p>
+    </div>
+
+    <script>
+        // 更新語言顯示
+        function updateLanguageDisplay() {
+            const langDisplay = document.getElementById('lang-display');
+            if (window.languageManager) {
+                const currentLang = window.languageManager.currentLanguage;
+                langDisplay.textContent = currentLang === 'zh-TW' ? '繁體中文' : 'English';
+            }
+        }
+        
+        // 監聽語言變化
+        document.addEventListener('DOMContentLoaded', function() {
+            updateLanguageDisplay();
+            
+            // 監聽語言變化事件
+            window.addEventListener('languageChanged', function(event) {
+                updateLanguageDisplay();
+            });
+        });
+    </script>
+</body>
+</html>
